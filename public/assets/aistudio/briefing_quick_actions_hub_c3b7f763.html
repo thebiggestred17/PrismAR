@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Briefing &amp; Quick Actions Hub — ARKHAM // ORACLE OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A8E8FF',
+        'on-primary': '#003642',
+        'primary-container': '#00D4FF',
+        'on-primary-container': '#003642',
+        'secondary': '#FFB95F',
+        'on-secondary': '#472A00',
+        'secondary-container': '#EE9800',
+        'on-secondary-container': '#2A1700',
+        'tertiary': '#FFD9A1',
+        'on-tertiary': '#432C00',
+        'tertiary-container': '#FEB528',
+        'on-tertiary-container': '#281900',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F131C',
+        'on-background': '#DFE2EE',
+        'surface': '#0F131C',
+        'surface-dim': '#0F131C',
+        'surface-bright': '#353942',
+        'surface-container-lowest': '#0A0E16',
+        'surface-container-low': '#181C24',
+        'surface-container': '#1C2028',
+        'surface-container-high': '#262A33',
+        'surface-container-highest': '#31353E',
+        'on-surface': '#DFE2EE',
+        'surface-variant': '#3C494E',
+        'on-surface-variant': '#BBC9CF',
+        'outline': '#859398',
+        'outline-variant': '#3C494E',
+        'inverse-surface': '#DFE2EE',
+        'inverse-on-surface': '#2C3039',
+        'inverse-primary': '#00677E',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'title': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans Caption"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Titillium+Web:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Tactical Header -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-primary-container inline-block" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-primary uppercase tracking-wider tabular-nums">ORACLE // LINK 98.4%</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">21:42</span>
+        <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">shield</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">battery_5_bar</span>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-section pb-24">
+
+      <!-- Tactical Greeting & Summary -->
+      <section class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary uppercase tracking-wider">NIGHTLY BRIEFING // SECTOR 04</span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+          Evening, Wayne.
+        </h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+          Three priority briefings and two Gotham transit advisories require review before 22:00.
+        </p>
+      </section>
+
+      <!-- Priority Briefings -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-baseline justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Priority Briefings</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">3 ACTIVE</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Action Card: Wayne Enterprises Sync -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full p-gutter-md bg-surface-container border border-outline-variant rounded flex flex-col gap-gutter-sm">
+            <header class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Wayne Enterprises Sync</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">08:30</span>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Lucius Fox requested confirmation for the Applied Sciences security briefing.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">CALENDAR // ENCRYPTED</span>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary-container text-on-primary-container rounded-sm border border-primary transition-colors duration-state-change ease-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">Confirm Briefing</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Elevated Card: Gotham Transit Advisory -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-md bg-surface-container border border-outline-variant rounded flex flex-col gap-gutter-xs">
+            <header class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Gotham Transit Advisory</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">21:38</span>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                I-95 Northbound lane closure near Tricorner Yards. Alternate route mapped via Kane Bridge (+6m).
+              </p>
+            </div>
+          </article>
+
+          <!-- Elevated Card: Atmospheric Telemetry -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-md bg-surface-container border border-outline-variant rounded flex flex-col gap-gutter-xs">
+            <header class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Atmospheric Telemetry</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">4°C // RAIN</span>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Heavy coastal fog over Gotham Harbor. Visibility 0.4 km; thermal optics recommended.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Quick Directives Grid -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-baseline justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Quick Directives</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">DEVICE &amp; SYSTEM</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-md bg-surface-container-low border border-outline-variant rounded flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Stealth Mode</h3>
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">do_not_disturb_on</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-balance">Mute alerts &amp; dim HUD</p>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-md bg-surface-container-low border border-outline-variant rounded flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-secondary hover:bg-surface-container cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Detective Scan</h3>
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">document_scanner</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Analyze image or doc</p>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-md bg-surface-container-low border border-outline-variant rounded flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Batcave Link</h3>
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">router</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Home &amp; lab controls</p>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-md bg-surface-container-low border border-outline-variant rounded flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Comm Relay</h3>
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">cell_tower</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2 unread from Alfred</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Oracle Prompt Bar -->
+      <section class="flex flex-col gap-gutter-xs">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="sr-only">Ask Oracle</span>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface-container-lowest border border-outline-variant rounded-sm focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+            <span aria-hidden="true" class="material-symbols-outlined text-primary text-title-md">terminal</span>
+            <input type="text" placeholder="Ask Oracle or issue directive..." class="w-full bg-transparent text-on-surface placeholder-outline border-0 p-0 font-body text-body-md focus:ring-0 focus:outline-none">
+            <button type="button" aria-label="Activate voice command" class="inline-flex items-center justify-center text-primary hover:text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+            </button>
+          </div>
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation Dock -->
+    <nav aria-label="Primary" class="fixed bottom-0 inset-x-0 z-20 max-w-md mx-auto bg-surface-container-lowest border-t border-outline-variant px-page-margin py-gutter-sm grid grid-cols-3 gap-gutter-sm">
+      <a href="#briefing" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-surface-container-high text-primary border border-outline-variant">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm">Briefing</span>
+      </a>
+      <a href="#chat" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm">Oracle Chat</span>
+      </a>
+      <a href="#voice" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm text-on-surface-variant hover:text-secondary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm">Voice HUD</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

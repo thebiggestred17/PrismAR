@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Command Overlay — ARKHAM // ORACLE OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A8E8FF',
+        'on-primary': '#003642',
+        'primary-container': '#00D4FF',
+        'on-primary-container': '#003642',
+        'secondary': '#FFB95F',
+        'on-secondary': '#472A00',
+        'secondary-container': '#EE9800',
+        'on-secondary-container': '#2A1700',
+        'tertiary': '#FFD9A1',
+        'on-tertiary': '#432C00',
+        'tertiary-container': '#FEB528',
+        'on-tertiary-container': '#281900',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0F131C',
+        'on-background': '#DFE2EE',
+        'surface': '#0F131C',
+        'surface-dim': '#0F131C',
+        'surface-bright': '#353942',
+        'surface-container-lowest': '#0A0E16',
+        'surface-container-low': '#181C24',
+        'surface-container': '#1C2028',
+        'surface-container-high': '#262A33',
+        'surface-container-highest': '#31353E',
+        'on-surface': '#DFE2EE',
+        'surface-variant': '#3C494E',
+        'on-surface-variant': '#BBC9CF',
+        'outline': '#859398',
+        'outline-variant': '#3C494E',
+        'inverse-surface': '#DFE2EE',
+        'inverse-on-surface': '#2C3039',
+        'inverse-primary': '#00677E',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'title': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans Caption"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Titillium+Web:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface-container-lowest flex flex-col justify-between p-page-margin" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Overlay Top Bar -->
+    <header class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-primary-container inline-block" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-primary uppercase tracking-wider">VOICE HUD // ENCRYPTED</span>
+      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close voice overlay" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container-high text-on-surface rounded-sm border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <!-- Central Tactical Reticle & Live Transcription -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-section py-gutter-lg">
+
+      <!-- Batcomputer Acoustic Sonar Reticle -->
+      <div class="flex flex-col items-center gap-gutter-md">
+        <div class="relative flex items-center justify-center w-48 h-48">
+          <svg viewBox="0 0 200 200" class="w-48 h-48" aria-hidden="true">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#3C494E" stroke-width="1" stroke-dasharray="6 4"></circle>
+            <circle cx="100" cy="100" r="68" fill="none" stroke="#00D4FF" stroke-width="1.5" stroke-opacity="0.7"></circle>
+            <circle cx="100" cy="100" r="46" fill="#0F131C" stroke="#FFB95F" stroke-width="1" stroke-opacity="0.6"></circle>
+            <!-- Acoustic waveform bars -->
+            <rect x="64" y="92" width="4" height="16" rx="2" fill="#00D4FF"></rect>
+            <rect x="74" y="80" width="4" height="40" rx="2" fill="#00D4FF"></rect>
+            <rect x="84" y="68" width="4" height="64" rx="2" fill="#A8E8FF"></rect>
+            <rect x="94" y="58" width="4" height="84" rx="2" fill="#00D4FF"></rect>
+            <rect x="104" y="72" width="4" height="56" rx="2" fill="#A8E8FF"></rect>
+            <rect x="114" y="84" width="4" height="32" rx="2" fill="#00D4FF"></rect>
+            <rect x="124" y="90" width="4" height="20" rx="2" fill="#FFB95F"></rect>
+            <rect x="134" y="95" width="4" height="10" rx="2" fill="#00D4FF"></rect>
+          </svg>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase tracking-wider">LISTENING // 48 KHZ</span>
+        </div>
+      </div>
+
+      <!-- Live Voice Transcript -->
+      <section class="w-full flex flex-col gap-gutter-sm text-center px-gutter-sm">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+          &#34;Oracle, engage Stealth Protocol, dim studio lights to 15%, and queue my 08:30 briefing.&#34;
+        </h1>
+      </section>
+
+      <!-- Real-Time Execution Telemetry -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-md bg-surface-container border border-outline-variant rounded flex flex-col gap-gutter-sm">
+        <header class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-primary">Executing Directives</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">3 / 3 READY</span>
+        </header>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Stealth Protocol</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">ACTIVE</span>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Studio Lighting</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">15%</span>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-body-md" aria-hidden="true">schedule</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Applied Sciences Briefing</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">08:30 QUEUED</span>
+          </li>
+        </ul>
+      </article>
+
+    </main>
+
+    <!-- Bottom Tactical Voice Controls -->
+    <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface-container-high text-primary rounded-sm border border-outline-variant hover:border-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic_off</span>
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg">Mute Mic</span>
+      </button>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-primary-container text-on-primary-container rounded-sm border border-primary hover:bg-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">stop_circle</span>
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg">End Voice</span>
+      </button>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to keyboard input" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container-high text-on-surface rounded-sm border border-outline-variant hover:border-primary hover:text-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">keyboard</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>
